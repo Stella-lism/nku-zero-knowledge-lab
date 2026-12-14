@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="NKU Zero-Knowledge Lab：证明，而不暴露。南开大学零知识证明主题学习空间。">
+  <title>NKU · ZERO-KNOWLEDGE LAB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">ZK</span><span>NKU <b>·</b> ZERO-KNOWLEDGE LAB</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="打开导航">☰</button>
+  <nav id="nav">
+    <a href="#story">南开故事</a><a href="#concept">基本概念</a><a href="#principles">三大性质</a>
+    <a href="#protocol">Schnorr 协议</a><a href="#applications">应用</a><a href="#quiz">知识挑战</a>
+  </nav>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="pulse"></span> NANKAI UNIVERSITY · CRYPTOGRAPHY PROJECT</div>
+      <h1>证明，<em>而不暴露。</em></h1>
+      <p class="hero-lead">如果我能证明自己符合某个条件，却不必交出姓名、学号和其他隐私呢？</p>
+      <p class="hero-desc">走进零知识证明：理解证明者如何在不泄露秘密本身的情况下，让验证者相信一个陈述为真。</p>
+      <a class="primary-btn" href="#story">开启探索 <span>↓</span></a>
+    </div>
+    <div class="hero-art" aria-label="锁定的秘密信封示意图">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="envelope"><div class="env-flap"></div><div class="lock"><span></span></div><small>SECRET / PRIVATE WITNESS</small></div>
+      <div class="art-tag tag-top">PRIVATE DATA</div><div class="art-tag tag-bottom">PUBLIC PROOF <b>✓</b></div>
+    </div>
+    <div class="hero-foot"><span>01 / UNDERSTAND</span><span>PRIVACY · TRUST · MATHEMATICS</span></div>
+  </section>
+
+  <section class="section story" id="story">
+    <div class="section-kicker">01 — THE NAN KAI STORY</div>
+    <div class="section-heading"><h2>一个关于身份与秘密的故事</h2><p>从熟悉的校园场景，提出一个密码学问题。</p></div>
+    <div class="story-card">
+      <div class="story-avatar">A</div>
+      <div class="story-text">
+        <div class="quote-mark">“</div>
+        <h3>我可以证明自己是南开大学的学生，<br>但我不想告诉你我的姓名和学号。</h3>
+        <p>我还知道一个南开校园里的特别细节：中心馆的一楼，其实是二楼。</p>
+        <p class="story-note">不过，知道校园冷知识只能说明我可能来过南开，不能单独证明我的学生身份。真正可靠的身份验证，需要有效凭证和密码学协议。</p>
+      </div>
+      <div class="story-seal"><span>SECRET</span><b>身份凭证<br>保持隐藏</b><i>● ● ●</i></div>
+    </div>
+    <div class="question-band"><span>核心问题</span><strong>能不能验证“我是南开学生”，却不公开“我是谁”？</strong></div>
+  </section>
+
+  <section class="section" id="concept">
+    <div class="section-kicker">02 — THE IDEA</div>
+    <div class="section-heading"><h2>什么是零知识证明？</h2><p>它不是“什么都不说”，而是通过密码协议，只让验证者获得必要的结论。</p></div>
+    <div class="two-col">
+      <article class="info-card"><div class="card-index">P / PROVER</div><div class="big-letter">P</div><h3>证明者</h3><p>持有秘密见证（witness），希望证明某条公开陈述真实。</p><div class="mini-label">持有秘密 · 生成证明</div></article>
+      <article class="info-card"><div class="card-index">V / VERIFIER</div><div class="big-letter">V</div><h3>验证者</h3><p>检查证明是否有效，最终得到接受或拒绝的判断。</p><div class="mini-label">检查证明 · 不获得见证</div></article>
+    </div>
+    <div class="compare">
+      <div><span class="compare-label danger">传统验证</span><h3>直接出示学生证</h3><p>验证者可能看到姓名、学号等不必要信息。</p></div>
+      <div class="compare-arrow">→</div>
+      <div><span class="compare-label good">零知识证明</span><h3>提交密码学证明</h3><p>验证者检查证明，获得“接受 / 拒绝”的结果，而不读取秘密见证。</p></div>
+    </div>
+    <p class="fineprint">“零知识”不等于没有信息交互。协议可以交换消息；关键在于交互记录不会向验证者泄露见证的额外信息。</p>
+  </section>
+
+  <section class="section dark-section" id="principles">
+    <div class="section-kicker">03 — SECURITY PROPERTIES</div>
+    <div class="section-heading"><h2>零知识证明的三大核心性质</h2><p>一套合格的零知识证明，需要同时回答三个问题。</p></div>
+    <div class="property-grid">
+      <article class="property"><span>01</span><div class="property-icon">✓</div><h3>完备性</h3><p>陈述为真，且双方诚实执行协议时，验证者应当接受证明。</p><small>真实的南开学生 · 正常证明 · 验证通过</small></article>
+      <article class="property"><span>02</span><div class="property-icon">⌁</div><h3>可靠性</h3><p>陈述为假时，作弊者让验证者接受的概率应当极小。</p><small>冒充者 · 伪造证明 · 难以通过</small></article>
+      <article class="property"><span>03</span><div class="property-icon">◉</div><h3>零知识性</h3><p>验证者除了知道陈述成立，不应获得关于秘密见证的额外信息。</p><small>证明有效 · 姓名学号仍然保密</small></article>
+    </div>
+  </section>
+
+  <section class="section" id="protocol">
+    <div class="section-kicker">04 — CRYPTOGRAPHIC PROTOCOL</div>
+    <div class="section-heading"><h2>从思想实验到数学协议</h2><p>PDF研究材料以离散对数困难问题为基础，介绍了经典的 Schnorr 三轮协议。</p></div>
+    <div class="protocol-flow">
+      <div class="flow-step"><b>01</b><h3>承诺</h3><p>证明者随机选取 r，计算 t = gʳ (mod p)，发送 t。</p></div>
+      <div class="flow-line"></div>
+      <div class="flow-step"><b>02</b><h3>挑战</h3><p>验证者随机选取挑战 c，并发送给证明者。</p></div>
+      <div class="flow-line"></div>
+      <div class="flow-step"><b>03</b><h3>响应</h3><p>证明者计算 u = r + x·c (mod q)，发送 u。</p></div>
+      <div class="flow-line"></div>
+      <div class="flow-step"><b>04</b><h3>验证</h3><p>验证者检查 gᵘ ≡ t · yᶜ (mod p) 是否成立。</p></div>
+    </div>
+    <div class="formula-box"><span>核心思想</span><strong>验证者检查数学关系，而不是索取秘密 x。</strong><p>研究材料还介绍了 Fiat–Shamir 变换：将挑战由验证者实时生成，改为对公共输入与承诺进行哈希得到，从而把交互式协议转为非交互式证明。</p></div>
+    <div class="note-box"><b>理解提醒</b><p>Schnorr 协议用于证明掌握离散对数秘密，是理解 Σ 协议的经典实例；复杂的“在数据库中且注册状态为在籍”等业务陈述，还需要承诺方案、算术电路等通用构造。</p></div>
+  </section>
+
+  <section class="section" id="applications">
+    <div class="section-kicker">05 — REAL-WORLD APPLICATIONS</div>
+    <div class="section-heading"><h2>零知识证明能做什么？</h2><p>研究材料归纳了身份认证、区块链，以及隐私计算与数据验证等方向。</p></div>
+    <div class="application-grid">
+      <article class="app-card"><div class="app-no">A</div><h3>隐私身份认证</h3><p>例如证明“已满 18 周岁”，而不必出示完整出生日期；或证明具备某种身份，而不提交证件号码。</p><span>选择性披露 · 可验证凭证</span></article>
+      <article class="app-card"><div class="app-no">B</div><h3>区块链隐私与扩容</h3><p>隐私交易可隐藏交易细节；ZK-Rollup 将链下大量交易计算结果压缩为证明提交主链验证。</p><span>Zcash · ZK-Rollup</span></article>
+      <article class="app-card"><div class="app-no">C</div><h3>隐私计算与数据验证</h3><p>参与方可尝试证明数据满足特定条件，而不直接上传原始明文数据。研究材料指出该方向仍以原型和试点为主。</p><span>数据协作 · 隐私验证</span></article>
+    </div>
+    <div class="warning"><b>零知识证明不能做什么？</b><p>它不能修复上层业务逻辑漏洞，也不能把客观上为假的陈述证明为真；它是密码学验证工具，不是万能安全方案。</p></div>
+  </section>
+
+  <section class="section dark-section" id="tradeoffs">
+    <div class="section-kicker">06 — LIMITATIONS & FUTURE</div>
+    <div class="section-heading"><h2>技术并非没有代价</h2><p>安全、效率与部署条件之间，需要权衡。</p></div>
+    <div class="tradeoff-list">
+      <div><b>01</b><h3>计算开销</h3><p>证明生成可能比直接明文验证昂贵，复杂电路会带来更高计算成本。</p></div>
+      <div><b>02</b><h3>可信设置</h3><p>部分方案依赖可信设置仪式；不同方案在信任假设、证明大小和速度上各有取舍。</p></div>
+      <div><b>03</b><h3>量子安全</h3><p>基于离散对数的主流方案面临量子计算风险，后量子零知识证明仍是研究方向。</p></div>
+    </div>
+    <p class="future-line">从“查看原始明文数据”走向“校验数学密码证明”。</p>
+  </section>
+
+  <section class="section quiz-section" id="quiz">
+    <div class="section-kicker">07 — QUICK CHECK</div>
+    <div class="section-heading"><h2>你真的理解了吗？</h2><p>完成三道小题，检验你对核心思想的理解。</p></div>
+    <div class="quiz-card">
+      <div class="quiz-count" id="quizCount">QUESTION 1 / 3</div>
+      <h3 id="question">零知识证明是否意味着证明者完全不发送任何信息？</h3>
+      <div class="answers" id="answers"></div>
+      <div class="quiz-feedback" id="feedback" aria-live="polite"></div>
+      <button class="next-btn" id="nextBtn" disabled>下一题 →</button>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="closing-orb">ZK</div>
+    <div class="section-kicker">NKU · ZERO-KNOWLEDGE LAB</div>
+    <h2>秘密仍然是秘密。<br><em>证明已经完成。</em></h2>
+    <p>证明，而不暴露。</p>
+    <a href="#home" class="back-top">返回顶部 ↑</a>
+  </section>
+</main>
+<footer><span>NKU · ZERO-KNOWLEDGE LAB</span><span>课程学习与展示项目 · 内容依据小组研究材料整理</span></footer>
+<script src="script.js"></script>
+</body>
+</html>
